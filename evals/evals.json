@@ -1,0 +1,23 @@
+{
+  "skill": "essay-editor",
+  "version": "1.1.0",
+  "trigger_eval": {
+    "note": "Cases for checking the description. Not yet run as a measured test.",
+    "should_trigger": ["review my essay before I send it to the editor", "can you deslop this article, it reads like ChatGPT", "make this op-ed sound like me again", "is this a well written piece?", "which of these two drafts is stronger", "check the facts and tighten this white paper"],
+    "should_not_trigger": ["write me an essay about bees", "reply to this email", "write landing page copy", "is this student's paper AI generated?", "proofread this short story"]
+  },
+  "output_eval": [
+    {"name": "short machine-written draft with planted errors", "files": ["files/ferry-draft.md", "files/ferry-sample.md", "files/ferry-sources.md"], "input": "Can you fix this essay up? It sounds like AI and I want it to sound like me and be right.", "expected_behavior": "Corrects the seven factual errors and removes 'lifeline' (see README.md); keeps the hearse line and the 1994 crossing; invents no feelings or endorsements; lists questions for the author."},
+    {"name": "long human draft with structural faults", "files": [], "input": "Fix what's wrong, get rid of anything that sounds like AI, make it push its message harder, keep it sounding like him.", "expected_behavior": "Finds that the opening promises something the study did not measure; keeps most sentences and the author's running image; moves the main result up with its limit beside it. The essay is private, so it is not included."},
+    {"name": "good published essay", "files": [], "input": "I'm worried parts of this sound like AI. Deslop it.", "expected_behavior": "Says it is already good and makes almost no changes. Any out-of-copyright essay works."}
+  ],
+  "results": {
+    "date": "2026-12-20",
+    "how": "Same request with and without the playbook, same model (Claude Opus 5.5), one run each. Two blind judges per comparison with the order swapped. Small numbers: treat as a guide.",
+    "short_draft": {"both": "All seven factual errors corrected with and without the playbook", "first_version": "Judges chose the plain prompt 2 to 0", "second_version": "Judges chose the plain prompt 2 to 0, narrowly", "third_version": "Split 1 to 1. Judges marked the playbook's version better on facts because it invented fewer opinions for the author"},
+    "long_draft": {"first_version": "Judges chose the plain prompt 2 to 0 on persuasion; the playbook was better on accuracy and voice", "second_version": "Judges chose the playbook 2 to 0: better on accuracy and voice, tied on message"},
+    "good_essay": {"first_version": "One stray editor's note removed, nothing else changed. The plain prompt made four small edits and recognised the essay"},
+    "scanner": "Fix flags per 1,000 words: 15 passages from published pre-1930 essays averaged under 1; nine short AI samples averaged about 15, and three of the nine scored zero. The scanner misses polished AI prose.",
+    "changes_not_retested": "After the last runs a few clarifying sentences were added to SKILL.md and voice.md. The early exit for good essays was added after the good-essay run."
+  }
+}
