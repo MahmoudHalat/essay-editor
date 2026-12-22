@@ -6,9 +6,15 @@ It works on op-eds, articles, reports, policy papers and other long nonfiction, 
 
 ## Install
 
-**Claude app (claude.ai or desktop):** in the settings for skills, upload `essay-editor.zip`. Code execution has to be on for the script to run.
+**Claude app (claude.ai or desktop):** download `essay-editor.zip` from the [latest release](https://github.com/MahmoudHalat/essay-editor/releases/latest). In Settings, open the skills section and upload the zip as it is, without unzipping it. Code execution has to be on for the script to run.
 
-**Claude Code:** unzip into your skills folder, so you have `~/.claude/skills/essay-editor/SKILL.md`.
+**Claude Code:** clone it into your skills folder, so you have `~/.claude/skills/essay-editor/SKILL.md`:
+
+```
+git clone https://github.com/MahmoudHalat/essay-editor.git ~/.claude/skills/essay-editor
+```
+
+Run `git pull` in that folder to update it later.
 
 **Any other assistant:** give it the folder and say "follow SKILL.md". If it cannot run several agents, open a new chat for each reviewer in `references/reviewers.md`.
 
